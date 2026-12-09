@@ -5,6 +5,13 @@ Computational evidence for 2-color Rado numbers of the equation
 [A250026](https://oeis.org/A250026) (Myers 2014; Myers & Parrish,
 *Some Nonlinear Rado Numbers*, Integers 18B (2018), #A6).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/radorecords-dark.svg">
+  <img alt="Thirty bars, one witness colouring for each of a(31) to a(60)" src="docs/media/radorecords-light.svg" width="100%">
+</picture>
+
+<sub>The witness colourings in [`rado/evidence/`](rado/evidence), each re-checked when the figure was made.</sub>
+
 `a(n)` is the least `N` such that **every** 2-coloring of `{1,...,N}`
 contains a monochromatic solution: all `n+1` values `x_1,...,x_n,z` lie in
 `[1,N]` and share one color. Variables need not be distinct (Myers's
