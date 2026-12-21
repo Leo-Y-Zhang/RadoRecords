@@ -180,10 +180,12 @@ fixture suite. **A green push run is not a re-certification.**
 
 The re-certification is a second workflow, `Certificates`, run weekly and on
 demand rather than on every push. It builds kissat 4.0.1 and drat-trim from
-source on a machine that is not the author's, re-solves each claimed endpoint
-from a fresh encoding, and replays every refutation until drat-trim prints
-`s VERIFIED` — 504 checks. The slow support-mode re-solves are hours rather
-than minutes and stay a local step.
+source on a machine that is not the author's, re-solves both endpoints of
+a(28) to a(36) from a fresh encoding, then proves the refutation behind every
+claimed term again and replays it until drat-trim prints `s VERIFIED` — 504
+checks. The witnesses for a(37) and above are checked, not searched for again.
+The slow support-mode re-solves are hours rather than minutes and stay a local
+step.
 
 ## Honest limits
 
