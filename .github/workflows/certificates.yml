@@ -1,10 +1,11 @@
 name: Certificates
 
 # The push gate deliberately runs without a solver. This one is the other half:
-# it builds kissat and drat-trim from source, re-solves each claimed endpoint
-# from a fresh encoding, and replays every refutation until drat-trim prints the
-# literal line `s VERIFIED`. That is the claim this repository actually makes,
-# so it is worth running against a machine that is not the author's.
+# it builds kissat and drat-trim from source, re-solves both endpoints of a(28)
+# to a(36) from a fresh encoding, then proves every claimed refutation again and
+# replays it until drat-trim prints the literal line `s VERIFIED`. That is the
+# claim this repository actually makes, so it is worth running against a machine
+# that is not the author's.
 #
 # It is not on `push`, for two reasons: it takes tens of minutes rather than
 # seconds, and a build of somebody else's tool going red says nothing about the
