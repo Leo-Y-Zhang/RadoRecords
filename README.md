@@ -1,9 +1,13 @@
 # RadoRecords
 
-Computational evidence for 2-color Rado numbers of the equation
-`x_1^2 + x_2^2 + ... + x_n^2 = z^2` — the family behind OEIS
-[A250026](https://oeis.org/A250026) (Myers 2014; Myers & Parrish,
-*Some Nonlinear Rado Numbers*, Integers 18B (2018), #A6).
+**Thirty new terms of OEIS [A250026](https://oeis.org/A250026), a(31) to a(60)**, accepted in August 2026.
+
+Color the numbers 1 to N with two colors. `a(n)` is the smallest N at which every coloring
+contains a solution of `x_1^2 + x_2^2 + ... + x_n^2 = z^2` in a single color. These are the
+2-color Rado numbers of that equation (Myers 2014; Myers & Parrish, *Some Nonlinear Rado
+Numbers*, Integers 18B (2018), #A6). Each new term rests on a coloring of 1 to `a(n) - 1` with
+no such solution, which anyone can check, and on a SAT solver's proof, checked by drat-trim,
+that no coloring of 1 to `a(n)` avoids one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/radorecords-dark.svg">
@@ -19,12 +23,9 @@ convention; `a(1)=1` via `x_1=z=1`).
 
 ## What is established here
 
-This began as the pre-flight reproduction for an extension campaign — the
-last three published terms re-derived from scratch, twice — and became the
-extension: A250026 stood at a(30) when that began, and every value from
-a(31) on below came out of this repository and is now published in the
-OEIS. The dates are in *Honest limits* below, and that paragraph is checked
-against the live entry rather than remembered.
+A250026 stood at a(30) before this work. The last three of its published terms
+were re-derived here first, twice; every value from a(31) on below came out of
+this repository and is now in the OEIS. The dates are in *Honest limits* below.
 
 A term is **claimed** here only if it clears the whole bar: a SAT witness at
 N = a(n)-1 re-checked by a solver-free checker, a drat-trim-verified UNSAT
