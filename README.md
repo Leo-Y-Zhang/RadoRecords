@@ -108,6 +108,7 @@ reproduces all thirteen published values a(18)..a(30) as a control group.
 
 See `PREFLIGHT.md` for the pinned convention, the rejected variants, the
 probes, the timings and the full evidence round for every term.
+[`PRINCIPLES.md`](PRINCIPLES.md) lists on one page what could still be wrong, and which test stops it.
 
 ## Layout
 
