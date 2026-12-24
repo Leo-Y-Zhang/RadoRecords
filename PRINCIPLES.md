@@ -37,4 +37,4 @@ number.
 | We solve another problem than the OEIS means | Four published values by trying every colouring; the other readings contradict them | `rado/verify_all.py::rejected convention variants stay rejected` |
 | The README states a value the data does not hold | All values in its tables are compared with the claims | `tests/test_upper_bounds.py::test_the_readme_states_the_claimed_values_and_no_others` |
 | The weekly run finds no solver, skips every proof and stays green | nothing yet: a missing tool is a skip with exit code 0 | OPEN: a switch in `rado/verify_all.py` that makes a missing tool a failure, used by the weekly workflow |
-| The proof checker is replaced at its source | nothing yet: drat-trim is built from whatever its main branch holds that day | OPEN: pin its commit and SHA-256 in the weekly workflow |
+| The proof checker is replaced at its source | drat-trim is built from one file at a fixed commit, compared with its SHA-256; kissat's commit is compared as well | `.github/workflows/certificates.yml` |
