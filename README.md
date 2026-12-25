@@ -211,3 +211,7 @@ step.
 - UNSAT results are certified DRAT proofs of the *encoded* CNFs; the link
   from CNF to definition rests on the brute-force agreement checks and on
   two unrelated encodings agreeing everywhere they were both run.
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE): use it, change it and share it, also commercially, as long as the notices stay.
