@@ -156,8 +156,9 @@ and `DRAT_TRIM` environment variables or `PATH`, and skip loudly when absent
 — a clean clone with no solver still passes on the solver-free evidence, and
 the 430 above is that clean-clone number. `rado/drat_certify.py` also takes
 `--kissat` and `--drat-trim` as flags when driven on its own; `verify_all.py`
-does not, and would ignore them, so point the gate at a non-`PATH` solver
-through the environment.
+does not, and refuses options it does not know, so point the gate at a
+non-`PATH` solver through the environment. With `--require-solver`, which the
+weekly workflow uses, a missing tool is a failure and not a skip.
 
 To run the half that CI keeps out of the push gate, build the two binaries from
 the same sources `.github/workflows/certificates.yml` builds them from — kissat
@@ -173,7 +174,7 @@ cc -O2 -o drat-trim/drat-trim drat-trim/drat-trim.c
 
 cd /path/to/RadoRecords
 KISSAT=~/sat/kissat/build/kissat DRAT_TRIM=~/sat/drat-trim/drat-trim \
-  python rado/verify_all.py --fast
+  python rado/verify_all.py --fast --require-solver
 ```
 
 Continuous integration runs the solver-free half on every push, and only that:

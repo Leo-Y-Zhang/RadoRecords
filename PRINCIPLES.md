@@ -1,5 +1,5 @@
 # Principles
-Checked: 2026-12-24
+Checked: 2026-12-31
 
 ## Product principles
 - Thirty terms of OEIS A250026, a(31) to a(60). Each has a colouring of 1 to a(n) - 1 that anyone can
@@ -36,5 +36,5 @@ number.
 | A colouring is called good and is not | The checker is compared with plain arithmetic on every small colouring | `tests/test_witness.py::test_dp_matches_arithmetic_for_every_small_coloring` |
 | We solve another problem than the OEIS means | Four published values by trying every colouring; the other readings contradict them | `rado/verify_all.py::rejected convention variants stay rejected` |
 | The README states a value the data does not hold | All values in its tables are compared with the claims | `tests/test_upper_bounds.py::test_the_readme_states_the_claimed_values_and_no_others` |
-| The weekly run finds no solver, skips every proof and stays green | nothing yet: a missing tool is a skip with exit code 0 | OPEN: a switch in `rado/verify_all.py` that makes a missing tool a failure, used by the weekly workflow |
+| The weekly run finds no solver, skips every proof and stays green | The weekly run uses `--require-solver`, under which a missing tool is a failure; a misspelt option is refused | `tests/test_gate.py::test_a_missing_solver_fails_only_where_it_is_required`, `tests/test_gate.py::test_an_unknown_option_is_refused` |
 | The proof checker is replaced at its source | drat-trim is built from one file at a fixed commit, compared with its SHA-256; kissat's commit is compared as well | `.github/workflows/certificates.yml` |

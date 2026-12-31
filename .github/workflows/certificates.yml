@@ -64,4 +64,6 @@ jobs:
         env:
           KISSAT: ${{ runner.temp }}/kissat/build/kissat
           DRAT_TRIM: ${{ runner.temp }}/drat-trim/drat-trim
-        run: python rado/verify_all.py --fast
+        # --require-solver: a tool that is not found fails the run. Without it the
+        # gate would skip every proof and this workflow would stay green.
+        run: python rado/verify_all.py --fast --require-solver
