@@ -95,6 +95,12 @@ def load(fname):
 
 
 def main():
+    # An option that is misspelt must not turn a check off without a word.
+    unknown = [a for a in sys.argv[1:] if a not in ('--fast', '--require-solver')]
+    if unknown:
+        print(f'unknown option {unknown[0]}; known: --fast, --require-solver',
+              file=sys.stderr)
+        return 2
     fast = '--fast' in sys.argv
 
     section('standalone checker selftest')
@@ -309,6 +315,9 @@ def main():
     if missing:
         section(f'SAT/UNSAT re-solves and DRAT replay '
                 f'(SKIPPED: {", ".join(missing)} not on PATH / env)')
+        # Where the proofs are the point of the run, a skip is a failure.
+        if '--require-solver' in sys.argv:
+            check('kissat and drat-trim present', False, ', '.join(missing))
     else:
         section('instances re-solved from a fresh encoding, both modes')
         import solve

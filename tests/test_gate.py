@@ -11,6 +11,7 @@ import verify_all
 @pytest.fixture
 def gate_evidence(monkeypatch, tmp_path):
     """One tiny claim exercises metadata checks without the large exhaustion."""
+    monkeypatch.setattr('sys.argv', ['verify_all.py'])
     monkeypatch.setattr(verify_all, 'CLAIMS', {})
     monkeypatch.setattr(verify_all.drat_certify, 'EXPECTED', {})
     monkeypatch.setattr(verify_all, 'LAZY_CLAIMS', {9: 4})
@@ -89,3 +90,19 @@ def test_truncated_evidence_is_not_accepted(gate_evidence):
     Path(gate_evidence / 'lazy_n9_N4.json').write_text('{"sat": false')
     with pytest.raises(json.JSONDecodeError):
         verify_all.main()
+
+
+@pytest.mark.parametrize('options,code', [([], 0), (['--fast'], 0),
+                                          (['--fast', '--require-solver'], 1)])
+def test_a_missing_solver_fails_only_where_it_is_required(gate_evidence, monkeypatch, capsys,
+                                                          options, code):
+    """The weekly run exists for the proofs. Without its tools it must not be green."""
+    monkeypatch.setattr('sys.argv', ['verify_all.py', *options])
+    assert verify_all.main() == code
+    assert verify_all._fail == (['kissat and drat-trim present'] if code else [])
+
+
+def test_an_unknown_option_is_refused(gate_evidence, monkeypatch, capsys):
+    monkeypatch.setattr('sys.argv', ['verify_all.py', '--fast', '--require-solvers'])
+    assert verify_all.main() == 2
+    assert '--require-solvers' in capsys.readouterr().err
